@@ -1,0 +1,1 @@
+self.addEventListener('install',e=>e.waitUntil(caches.open('filament-v1').then(c=>c.addAll(['./','./index.html','./manifest.webmanifest','./app.js','./data.js','./config.js']))));self.addEventListener('fetch',e=>{if(e.request.method==='GET')e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request)));});
